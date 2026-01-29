@@ -3,16 +3,23 @@ import './App.css'
 import Tarjetas from './productos/tarjetas.jsx'
 
 function App() {
+  const [ver,setVer]= useState(true)
 
-  const [ver,setVer]= userState('productos')
+  if (ver === true) {
+      console.log("Se ven los productos");
+  } else {
+      console.log("Se ven las tablas");
+  }
   return(
-    <>
-      <div className='App'>
-          <Tarjetas />
-      </div>
-    </>
-  )
+    <div>
+      {ver === true ?(
+        <Tarjetas setVer={setVer}/>
+      ):(
+        <Tabla />
+      )}
 
+    </div>
+  );
 }
 
 export default App

@@ -1,7 +1,7 @@
 import { Productos } from "./productos";
+import { useState } from "react";
 
-
-export default function Tarjetas() {
+export default function Tarjetas({setVer}) {
     return (
     <div className="container mt-5">
         <div className="row g-4">
@@ -17,10 +17,11 @@ export default function Tarjetas() {
                         <h1
                             className="nombre_producto">{producto.nombre}</h1>
                         <h2 className="precio_producto">${producto.precio}</h2>
-                    <button type="button" class="btn btn-primary">Agregar al carrito</button>
+                    <button type="button" className="btn btn-primary">Agregar al carrito</button>
                 </div>
             </div>
         ))}
         </div>
+        <button type="button" className="btn btn-primary mt-5" onClick={()=>setVer(false)}>Ver Carrito</button>
     </div>
 )}
