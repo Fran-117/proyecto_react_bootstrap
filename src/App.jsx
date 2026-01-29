@@ -9,7 +9,6 @@ function App() {
       <div className='App'>
           <Tarjetas />
       </div>
-      <h1>Hola</h1>
     </>
   )
 
