@@ -22,6 +22,5 @@ export default function Tarjetas() {
             </div>
         ))}
         </div>
-        <button type="button" class="btn btn-primary mt-5">Ver carrito</button>
     </div>
 )}

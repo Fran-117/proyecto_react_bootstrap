@@ -4,6 +4,7 @@ import Tarjetas from './productos/tarjetas.jsx'
 
 function App() {
 
+  const [ver,setVer]= userState('productos')
   return(
     <>
       <div className='App'>
