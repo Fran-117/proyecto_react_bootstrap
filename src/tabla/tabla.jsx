@@ -1,11 +1,9 @@
 import { Productos } from "../productos/productos";
-import { useState } from "react";
-import Carrito from './carrito.jsx'
 
-export default function Tabla(){
+export default function Tabla({Carrito,setVer,agregar}){
     return (
         <div>
-            <table className="table-secondary">
+            <table className="table table-dark table-hover">
                 <thead>
                     <tr>
                         <th>Identificador</th>
@@ -16,15 +14,33 @@ export default function Tabla(){
                     </tr>
                 </thead>
                 <tbody>
-                    {Productos_elegidos.map((Producto) => (
-                        <tr key={Producto.id}>
+                    {Carrito.map((Producto, index) => (
+                        <tr key={index} className="table-active">
+                            <td>{Producto.id}</td>
                             <td>{Producto.nombre}</td>
-                            <td>{Producto.precio}</td>
+                            <td>{Producto.precio}</td>      
                             <td>{Producto.cantidad}</td>
+                            <td>
+                                <div class="btn-group btn-group-sm" role="group" aria-label="Small button group">
+                                    <button 
+                                    type="button" 
+                                    class="btn btn-outline-primary"
+                                    onClick={}>Agregar</button>
+                                </div>
+                            </td>
                         </tr>
                     ))}
+                    {Carrito.length === 0 && (
+                        <tr>
+                            <td colSpan={5}>No hay productos en el carrito</td>
+                        </tr>
+                    )}
                 </tbody>
             </table>
+
+            <button type="button" className="btn btn-primary mt-5" onClick={()=>setVer(true)}>Ver Productos</button>
+
         </div>
+        
     )
 }
