@@ -25,6 +25,24 @@ function App() {
       }
     };
 
+    const eliminarCarrito = (productoSeleccionado)=>{
+    if (productoSeleccionado.cantidad === 1) {
+      const carritoActualizado = Carrito.filter(
+        (item) => item.id !== productoSeleccionado.id
+      );
+      setCarrito(carritoActualizado);
+      console.log(`Eliminaste: ${productoSeleccionado.nombre}`);
+    } else {
+      const carritoActualizado = Carrito.map((item) =>
+        item.id === productoSeleccionado.id
+          ? { ...item, cantidad: item.cantidad - 1 }
+          : item
+      );
+      setCarrito(carritoActualizado);
+      console.log(`Restaste una unidad de: ${productoSeleccionado.nombre}`);
+    }
+  };
+
   if (ver === true) {
       console.log("Se ven los productos");
   } else {
@@ -35,7 +53,7 @@ function App() {
       {ver === true ?(
         <Tarjetas setVer={setVer} agregar={agregarCarrito}/>
       ):(
-        <Tabla setVer={setVer} Carrito={Carrito} agregar={agregarCarrito}/>
+        <Tabla setVer={setVer} Carrito={Carrito} agregar={agregarCarrito} eliminar={eliminarCarrito}/>
       )}
 
     </div>

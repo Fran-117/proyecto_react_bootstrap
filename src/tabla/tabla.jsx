@@ -1,6 +1,6 @@
 import { Productos } from "../productos/productos";
 
-export default function Tabla({Carrito,setVer,agregar}){
+export default function Tabla({Carrito,setVer,agregar,eliminar}){
     return (
         <div>
             <table className="table table-dark table-hover">
@@ -18,14 +18,21 @@ export default function Tabla({Carrito,setVer,agregar}){
                         <tr key={index} className="table-active">
                             <td>{Producto.id}</td>
                             <td>{Producto.nombre}</td>
-                            <td>{Producto.precio}</td>      
+                            <td>${Producto.precio}</td>      
                             <td>{Producto.cantidad}</td>
                             <td>
                                 <div class="btn-group btn-group-sm" role="group" aria-label="Small button group">
                                     <button 
                                     type="button" 
                                     class="btn btn-outline-primary"
-                                    onClick={}>Agregar</button>
+                                    onClick={()=>agregar(Producto)}>Agregar</button>
+                                </div>
+
+                                <div class="btn-group btn-group-sm" role="group" aria-label="Small button group">
+                                    <button 
+                                    type="button" 
+                                    class="btn btn-outline-primary"
+                                    onClick={()=>eliminar(Producto)}>Eliminar</button>
                                 </div>
                             </td>
                         </tr>
