@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import './App.css'
 import Tarjetas from './productos/tarjetas.jsx'
+import Tabla from './tabla/tabla.jsx'
 
 function App() {
   const [ver,setVer]= useState(true)
